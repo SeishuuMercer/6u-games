@@ -17,3 +17,8 @@ html {
 
 
 
+/* GENERAL */
+.container {
+  height: 100vh;
+  background-image: url("/frontend/assets/background_main.webp");
+}

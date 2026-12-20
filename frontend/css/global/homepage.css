@@ -1,0 +1,15 @@
+.container { 
+    padding-top: 60px;
+}
+
+#game-categories {
+    background-color: #eee;
+    width: 1000px;
+    padding: 10px;
+    margin: 10px auto;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
