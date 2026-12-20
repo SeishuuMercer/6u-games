@@ -7,16 +7,18 @@
     background-color: #ccc;
     height: 60px;
     width: 100%;
+    padding: 5px;
 }
 
+#navbar-header > a,
 #navbar-header img {
-    height: 80%;
+    height: 100%;
 }
 
 #navbar-button {
     margin: auto 25px auto 15px;
-    padding: 5px;
-    aspect-ratio: 1/1;
+    height: 40px;
+    width: 40px;
     cursor: pointer;
 }
 
@@ -36,11 +38,10 @@
     background-color: #eee;
     width: 300px;
     z-index: 1000;
-    /* hidden by default */
     transform: translateX(-300px);
     opacity: 0;
     visibility: hidden;
-    transition: all 0.1s ease;
+    /* transition: all 0.1s ease-out; */
 }
 #nav-menu.active {
     transform: translateX(0);
@@ -48,11 +49,21 @@
     visibility: visible;
 }
 
-#nav-menu > ul {
+#nav-menu ul {
     list-style: none;
 }
-#nav-menu li {
-    margin: 20px;
+
+#nav-menu ul li:nth-child(2n) {
+    background-color: #e8e8e8;
+}
+
+#nav-menu ul li a div {
+    padding: 25px;
+}
+
+#nav-menu a {
+    color: black;
+    text-decoration: none;
 }
 
 
@@ -65,14 +76,19 @@
     height: 100vh;
     width: 100vw;
     z-index: 900;
-    /* hidden by default */
     transform: translateX(-100vw);
     opacity: 0;
     visibility: hidden;
-    transition: all 0.1s ease;
+    /* transition: 
+        transform 0.2s step-end,
+        opacity 0.2s,
+        visibility 0.2s step-end; */
 }
 #nav-backdrop.active {
     transform: translateX(0);
-    opacity: 0.5;
+    opacity: 0.6;
     visibility: visible;
+    /* transition:
+        opacity 0.2s,
+        visibility 0s; */
 }
