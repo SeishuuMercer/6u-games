@@ -48,3 +48,9 @@ div:has(#hide-description) {
 #game-container {
     aspect-ratio: 4 / 3;
 }
+
+#description,
+#game {
+    height: 100%;
+    width: 100%;
+}

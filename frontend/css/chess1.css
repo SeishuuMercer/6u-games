@@ -46,6 +46,7 @@
 }
 
 td {
+    position: relative;
     height: 64px;
     width: 64px;
 }
@@ -53,10 +54,13 @@ td {
 
 
 .queen {
+    position: absolute;
+    top: 0;
     height: 100%;
     width: 100%;
     align-content: end;
     text-align: center;
+    z-index: 10;
 }
 
 .queen img {

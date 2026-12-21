@@ -5,12 +5,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     
     // Import html blueprint (puzzle.html)
     const puzzleContainer = document.getElementById('puzzle-container');
-    const response = await fetch("/frontend/components/puzzle/puzzle.html");
-    puzzleContainer.innerHTML = await response.text();
+    const hmtlResponse = await fetch("/frontend/components/puzzle/puzzle.html");
+    puzzleContainer.innerHTML = await hmtlResponse.text();
 
     // Import original content in the blueprint
     const descriptionContainer = document.getElementById('description-container');
     const gameContainer = document.getElementById('game-container');
-    descriptionContainer.innerHTML = puzzleDescriptionOriginal.innerHTML;
-    gameContainer.innerHTML = puzzleGameOriginal.innerHTML;
+    descriptionContainer.appendChild(puzzleDescriptionOriginal);
+    gameContainer.appendChild(puzzleGameOriginal);
 });
