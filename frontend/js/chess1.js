@@ -1,17 +1,20 @@
 document.addEventListener("DOMContentLoaded", () => {
     const allImages = document.getElementsByTagName("img");
     const allQueens = document.getElementsByClassName('queen');
-    const chessboard = document.getElementById('chessboard');
-    const chessboardCells = chessboard.getElementsByTagName('td');
+    const chessboardCells = document.getElementById('chessboard').getElementsByTagName('td');
+    const piecesKeeperCells = document.getElementById('pieces-keeper').getElementsByTagName('td');
+
+    const allCells = new Array;
+    Array.from(chessboardCells).forEach(cell => {allCells.push(cell);});
+    Array.from(piecesKeeperCells).forEach(cell => {allCells.push(cell);});
 
     // Deactivate "draggable" to images
     for (image of allImages) image.draggable = false;
 
 
 
-    // // Draggable pieces
+    // // DRAGGABLE PIECES
     Array.from(allQueens).forEach(piece => {
-        console.log(piece);
         piece.addEventListener("mousedown", mouseDown);
         
         function mouseDown(e){
@@ -36,14 +39,14 @@ document.addEventListener("DOMContentLoaded", () => {
             piece.style.left = (piece.offsetLeft - newX) + "px";
             piece.style.top  = (piece.offsetTop  - newY) + "px";
 
-            // Interactuar con las celdas del tablero
-            Array.from(chessboardCells).forEach(cell => {
-                if (areColliding(cell, piece)) {
-                    cell.style.backgroundColor = "rgb(255, 255, 200)";
-                } else {
-                    cell.style.removeProperty("background-color");
-                }
-            });
+            // // Interactuar con las celdas del tablero (for testing)
+            // Array.from(allCells).forEach(cell => {
+            //     if (areColliding(cell, piece)) {
+            //         cell.style.backgroundColor = "rgb(255, 255, 200)";
+            //     } else {
+            //         cell.style.removeProperty("background-color");
+            //     }
+            // });
         }
 
         function mouseUp(e){
@@ -53,26 +56,25 @@ document.addEventListener("DOMContentLoaded", () => {
             
             // Colocar carta en la celda
             let piecePlaced = false;
-            Array.from(chessboardCells).forEach(cell => {
+            Array.from(allCells).forEach(cell => {
                 if (areColliding(cell, piece)) {
                     if (cell.childElementCount !== 0) {
                         return;
                     } else {
-                        cell.style.removeProperty("background-color");
                         cell.appendChild(piece);
                         piece.style.removeProperty("left");
                         piece.style.removeProperty("top");
                         piecePlaced = true;
                     }
                 }
+                // cell.style.removeProperty("background-color");  // (for testing)
             });
             if (!(piecePlaced)) {
                 piece.style.removeProperty("left");
                 piece.style.removeProperty("top");
             }
-
+            
             piece.style.removeProperty("z-index");
-
         }
         
         function areColliding(el1, el2) {
@@ -87,5 +89,87 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    
+
+
+    // // CHECK QUEEN POSSIBLE MOVES
+    function getQueenPossibleMoves(startCell) {
+        const table  = startCell.parentNode.parentNode;  // actually it is the <tbody>, not the <table>
+        const rowNum = startCell.parentNode.rowIndex;
+        const cellNum = startCell.cellIndex;
+        const rowsMaxIndex = table.children.length - 1;
+        const markedCells = new Array;
+
+        let prevRowNum = rowNum - 1;
+        let postRowNum = rowNum + 1;
+        let prevCellNum;
+        let postCellNum;
+        
+        // same row as startCell
+        Array.from(table.children[rowNum].children).forEach(cell => {
+            markedCells.push(cell);
+        });
+
+        // upper rows
+        prevCellNum = cellNum - 1;
+        postCellNum = cellNum + 1;
+        while (table.children[prevRowNum]) {
+            const allRowCells = table.children[prevRowNum].children;
+            let prevCell;
+            let vertCell;
+            let postCell;
+
+            // previous cell (left columns respecting startCell)
+            if (prevCellNum >= 0) {
+                prevCell = allRowCells[prevCellNum];
+                markedCells.push(prevCell);
+            }
+            // vertical cell (same column as startCell)
+            vertCell = allRowCells[cellNum];
+            markedCells.push(vertCell);
+            // posterior cell (right columns respecting startCell)
+            if (postCellNum <= rowsMaxIndex) {
+                postCell = allRowCells[postCellNum];
+                markedCells.push(postCell);
+            }
+
+            prevCellNum--;
+            postCellNum++;
+            prevRowNum--;
+        }
+
+        // lower rows
+        prevCellNum = cellNum - 1;
+        postCellNum = cellNum + 1;
+        while (table.children[postRowNum]) {
+            const allRowCells = table.children[postRowNum].children;
+            let prevCell;
+            let vertCell;
+            let postCell;
+
+            // previous cell (left columns respecting startCell)
+            if (prevCellNum >= 0) {
+                prevCell = allRowCells[prevCellNum];
+                markedCells.push(prevCell);
+            }
+            // vertical cell (same column as startCell)
+            vertCell = allRowCells[cellNum];
+            markedCells.push(vertCell);
+            // posterior cell (right columns respecting startCell)
+            if (postCellNum <= rowsMaxIndex) {
+                postCell = allRowCells[postCellNum];
+                markedCells.push(postCell);
+            }
+
+            prevCellNum--;
+            postCellNum++;
+            postRowNum++;
+        }
+
+        
+        markedCells.forEach(markedCell => {
+            console.log(markedCell);
+            markedCell.style.background = 'green';
+            return markedCells;
+        });
+    }
 });

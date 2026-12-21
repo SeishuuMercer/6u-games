@@ -36,11 +36,11 @@
     background-color: #666;
 }
 
-#pieces-table {
+#pieces-keeper {
     border-collapse: collapse;
 }
 
-#pieces-table td {
+#pieces-keeper td {
     background-color: #555;
     border: 3px solid #222;
 }
