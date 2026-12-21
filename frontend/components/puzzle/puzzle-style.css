@@ -1,22 +1,23 @@
 #puzzle-container {
-    width: 1600px;
+    max-width: 1200px;
     margin: auto;
 }
 
 .puzzle-grid {
     display: grid;
     grid-template-columns: 1fr 3fr 1fr;
-    margin-top: 20px;
+    column-gap: 20px;
+    margin-top: 50px;
 }
 .puzzle-grid > div {
     background-color: hsl(230, 100%, 90%);
-    margin-right: 20px;
+    width: 100%;
 }
 
 div:has(#hide-description) {
     margin-right: 0;
 }
-#hide-description {
+/* #hide-description {
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
@@ -29,7 +30,7 @@ div:has(#hide-description) {
 
 #hide-description > p {
     transform: rotate(-90deg);
-}
+} */
 
 #description-container {
     background-image: url("/frontend/assets/background_paper.webp");

@@ -1,0 +1,65 @@
+#chess1-container {
+    display: grid;
+    grid-template-columns: 75% 25%;
+    height: 100%;
+    user-select: none;
+}
+
+
+
+#chessboard-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(100, 80, 60);
+    padding: 4%;
+}
+
+#chessboard {
+    border-collapse: collapse;
+}
+
+#chessboard td {
+    background-color: burlywood;
+}
+#chessboard tr:nth-child(2n-1) td:nth-child(2n-1),
+#chessboard tr:nth-child(2n) td:nth-child(2n) {
+    background-color: whitesmoke;
+}
+
+
+
+#pieces-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #666;
+}
+
+#pieces-table {
+    border-collapse: collapse;
+}
+
+#pieces-table td {
+    background-color: #555;
+    border: 3px solid #222;
+}
+
+td {
+    height: 64px;
+    width: 64px;
+}
+
+
+
+.queen {
+    height: 100%;
+    width: 100%;
+    align-content: end;
+    text-align: center;
+}
+
+.queen img {
+    height: 50px;
+    width: 50px;
+}
