@@ -25,3 +25,8 @@ html {
   font-family: "RedHatDisplay", sans-serif;
   letter-spacing: 0.2px;
 }
+.container.victory-background {
+  background-color: rgba(0, 255, 0, 0.2);
+  background-blend-mode: color-dodge;
+  transition: background-color 0.5s ease-out;
+}

@@ -1,8 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
     const allImages = document.getElementsByTagName("img");
     const allQueens = document.getElementsByClassName('queen');
-    const chessboardCells = document.getElementById('chessboard').getElementsByTagName('td');
+    const chessboard = document.getElementById('chessboard');
+    const chessboardCells = chessboard.getElementsByTagName('td');
     const piecesKeeperCells = document.getElementById('pieces-keeper').getElementsByTagName('td');
+    const submitButton = document.getElementById('submit');
 
     const allCells = new Array;
     Array.from(chessboardCells).forEach(cell => {allCells.push(cell);});
@@ -165,11 +167,44 @@ document.addEventListener("DOMContentLoaded", () => {
             postRowNum++;
         }
 
-        
+        /*
+        // (for testing)
         markedCells.forEach(markedCell => {
             console.log(markedCell);
             markedCell.style.background = 'green';
-            return markedCells;
         });
+        */
+        
+        return markedCells;
+    }
+
+
+
+    // // CHECK VICTORY
+    submitButton.addEventListener('click', () => {
+        let victory = true;
+        Array.from(allQueens).forEach(piece => {
+            if (!(chessboard.contains(piece))) {  // piece not on chessboard
+                console.log("Faltan piezas por colocar en el tablero.");
+                victory = false;
+            } else {
+                getQueenPossibleMoves(piece.parentElement).forEach(cell => {
+                    if (!(piece.parentElement === cell)) {  // don't count the piece it's working on
+                        if (cell.childElementCount > 0) {  // cell has another piece
+                            console.log("Dos piezas se interponen en el camino de la otra:");
+                            console.log(piece); console.log(cell.children[0]);
+                            victory = false;
+                            // return;
+                        }
+                    }
+                });
+            }
+        });
+
+        if (victory) {gameWon();}
+    });
+
+    function gameWon() {
+        document.querySelector('.container').classList.add('victory-background');
     }
 });
