@@ -22,6 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
         function mouseDown(e){
             piece.style.cursor = "grabbing";
             piece.style.zIndex = 11;
+            piece.style.filter = "drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.3))";
             // Guardar coordenadas al hacer clic
             startX = e.clientX;
             startY = e.clientY;
@@ -54,6 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
         function mouseUp(e){
             // Dejar de mover la carta al dejar de mantener pulsado el ratón
             piece.style.removeProperty("cursor");
+            piece.style.removeProperty("filter");
             document.removeEventListener("mousemove", mouseMove);
             
             // Colocar carta en la celda

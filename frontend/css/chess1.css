@@ -11,20 +11,27 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    background-image: url("/frontend/assets/chess/background-wood.webp");
+    background-size: 100%;
     background-color: rgb(100, 80, 60);
+    border-right: 2px solid black;
     padding: 4%;
 }
 
 #chessboard {
     border-collapse: collapse;
+    border: 3px solid hsl(30 100% 5%);
 }
 
 #chessboard td {
-    background-color: burlywood;
+    background-color: hsl(25 90% 25%);
+    background-image: url("/frontend/assets/chess/background-wood.webp");
+    background-blend-mode: screen;
+    background-size: 100%;
 }
 #chessboard tr:nth-child(2n-1) td:nth-child(2n-1),
 #chessboard tr:nth-child(2n) td:nth-child(2n) {
-    background-color: whitesmoke;
+    background-color: hsl(35 60% 50%);
 }
 
 
@@ -33,6 +40,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    background-image: url("/frontend/assets/chess/background-foam.webp");
+    background-size: 100%;
     background-color: #666;
 }
 
@@ -41,8 +50,8 @@
 }
 
 #pieces-keeper td {
-    background-color: #555;
-    border: 3px solid #222;
+    border: 2px solid black;
+    box-shadow: inset 0 0 20px -1px black;
 }
 
 td {
@@ -60,6 +69,7 @@ td {
     width: 100%;
     align-content: end;
     text-align: center;
+    filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.2));
     z-index: 10;
 }
 
