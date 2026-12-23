@@ -4,8 +4,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const chessboard = document.getElementById('chessboard');
     const chessboardCells = chessboard.getElementsByTagName('td');
     const piecesKeeperCells = document.getElementById('pieces-keeper').getElementsByTagName('td');
+
     const submitButton = document.getElementById('submit');
     const resetButton = document.getElementById('reset');
+    const resetWarning = document.getElementById('reset-warning');
+    const resetConfirmButton = document.getElementById('reset-confirm');
+    const resetCancelButton = document.getElementById('reset-cancel');
     const winMessage = document.getElementById('win-message');
     const failMessage = document.getElementById('fail-message');
 
@@ -195,10 +199,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 getQueenPossibleMoves(piece.parentElement).forEach(cell => {
                     if (!(piece.parentElement === cell)) {  // don't count the piece it's working on
                         if (cell.childElementCount > 0) {  // cell has another piece
+                            
                             console.log("Dos piezas se interponen en el camino de la otra:");
                             console.log(piece); console.log(cell.children[0]);
                             victory = false;
-                            // return;
                         }
                     }
                 });
@@ -217,5 +221,50 @@ document.addEventListener("DOMContentLoaded", () => {
         failMessage.classList.remove('active');
         failMessage.offsetHeight;  // trigger reflow to restart animation
         failMessage.classList.add('active');
+    }
+
+
+
+    // // RESET GAME
+    resetButton.addEventListener('click', () => {
+        // Show reset warning
+        resetWarning.classList.add('active');
+        Array.from(resetWarning.children).forEach(element => {
+            element.classList.add('active');
+        });
+
+        resetConfirmButton.addEventListener('click', () => {
+            doReset(true);
+        });
+
+        resetCancelButton.addEventListener('click', () => {
+            doReset(false);
+        });
+    });
+
+    function doReset(confirmed) {
+        if (confirmed) {
+            // reorganize queen pieces
+            const allQueensArray = Array.from(allQueens);
+            allQueensArray.forEach(queen => {
+                console.log(allQueens);
+                console.log(allQueensArray);
+                console.log(queen);
+                index = allQueensArray.indexOf(queen);
+                console.log(index);
+                piecesKeeperCells[index].appendChild(queen);
+            });
+
+            // remove messages and their effects
+            winMessage.classList.remove('active');
+            document.querySelector('.container').classList.remove('victory-background');
+
+            failMessage.classList.remove('active');
+        }
+
+        resetWarning.classList.remove('active');
+        Array.from(resetWarning.children).forEach(element => {
+            element.classList.remove('active');
+        });
     }
 });
