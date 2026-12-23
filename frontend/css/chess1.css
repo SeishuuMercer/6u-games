@@ -7,6 +7,7 @@
 
 
 
+/* CHESSBOARD */
 #chessboard-container {
     display: flex;
     align-items: center;
@@ -36,6 +37,7 @@
 
 
 
+/* PIECES KEEPER */
 #pieces-container {
     display: flex;
     align-items: center;
@@ -61,6 +63,7 @@ td {
 
 
 
+/* PIECES */
 .queen {
     top: 0;
     height: 100%;
@@ -75,4 +78,8 @@ td {
 .queen img {
     height: 50px;
     width: 50px;
+}
+
+.hidden {
+    display: none;
 }

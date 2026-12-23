@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const chessboard = document.getElementById('chessboard');
     const chessboardCells = chessboard.getElementsByTagName('td');
     const piecesKeeperCells = document.getElementById('pieces-keeper').getElementsByTagName('td');
+    let areRedPieces = false;
 
     const submitButton = document.getElementById('submit');
     const resetButton = document.getElementById('reset');
@@ -21,12 +22,28 @@ document.addEventListener("DOMContentLoaded", () => {
     for (image of allImages) image.draggable = false;
 
 
+    // Hide all red/wrong queens
+    function hideRedPieces() {
+        Array.from(allQueens).forEach(piece => {
+            Array.from(piece.children).forEach(image => {
+                if (image.classList.contains("wrong")) {
+                    image.classList.add("hidden");
+                } else {
+                    image.classList.remove("hidden");
+                }
+            });
+        });
+        areRedPieces = false;
+    }
+
+
 
     // // DRAGGABLE PIECES
     Array.from(allQueens).forEach(piece => {
         piece.addEventListener("mousedown", mouseDown);
         
         function mouseDown(e){
+            if (areRedPieces) {hideRedPieces();}
             piece.style.zIndex = 11;
             piece.style.filter = "drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.3))";
             piece.style.position = "absolute";
@@ -199,6 +216,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 getQueenPossibleMoves(piece.parentElement).forEach(cell => {
                     if (!(piece.parentElement === cell)) {  // don't count the piece it's working on
                         if (cell.childElementCount > 0) {  // cell has another piece
+                            // show piece in red
+                            areRedPieces = true;
+                            Array.from(piece.children).forEach(image => {
+                                if (image.classList.contains("wrong")) {
+                                    image.classList.remove("hidden");
+                                } else {
+                                    image.classList.add("hidden");
+                                }
+                            });
                             
                             console.log("Dos piezas se interponen en el camino de la otra:");
                             console.log(piece); console.log(cell.children[0]);
@@ -247,11 +273,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // reorganize queen pieces
             const allQueensArray = Array.from(allQueens);
             allQueensArray.forEach(queen => {
-                console.log(allQueens);
-                console.log(allQueensArray);
-                console.log(queen);
                 index = allQueensArray.indexOf(queen);
-                console.log(index);
                 piecesKeeperCells[index].appendChild(queen);
             });
 
