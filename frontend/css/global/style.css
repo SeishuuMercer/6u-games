@@ -21,7 +21,7 @@ html {
 .container {
   height: 100vh;
   padding-top: 60px;
-  background-image: url("/frontend/assets/background_main.webp");
+  background-image: url("frontend/assets/background_main.webp");
   font-family: "RedHatDisplay", sans-serif;
   letter-spacing: 0.2px;
 }

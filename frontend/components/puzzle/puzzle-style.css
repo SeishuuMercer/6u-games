@@ -24,7 +24,7 @@
 /* DESCRIPTION */
 #description-container {
     grid-area: description;
-    background-image: url("/frontend/assets/background_paper.webp");
+    background-image: url("frontend/assets/background_paper.webp");
     background-repeat: round;
     border-radius: 1em 0 0 1em;
     font-size: 1.1em;

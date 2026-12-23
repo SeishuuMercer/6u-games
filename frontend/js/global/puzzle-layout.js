@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     
     // Import html blueprint (puzzle.html)
     const puzzleContainer = document.getElementById('puzzle-container');
-    const hmtlResponse = await fetch("/frontend/components/puzzle/puzzle.html");
+    const hmtlResponse = await fetch("frontend/components/puzzle/puzzle.html");
     puzzleContainer.innerHTML = await hmtlResponse.text();
 
     // Import original content in the blueprint

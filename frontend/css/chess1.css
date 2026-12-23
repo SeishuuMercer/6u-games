@@ -12,7 +12,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-image: url("/frontend/assets/chess/background-wood.webp");
+    background-image: url("frontend/assets/chess/background-wood.webp");
     background-size: 100%;
     background-color: rgb(100, 80, 60);
     border-right: 2px solid black;
@@ -26,7 +26,7 @@
 
 #chessboard td {
     background-color: hsl(25 90% 25%);
-    background-image: url("/frontend/assets/chess/background-wood.webp");
+    background-image: url("frontend/assets/chess/background-wood.webp");
     background-blend-mode: screen;
     background-size: 100%;
 }
@@ -42,7 +42,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-image: url("/frontend/assets/chess/background-foam.webp");
+    background-image: url("frontend/assets/chess/background-foam.webp");
     background-size: 100%;
     background-color: #666;
 }
