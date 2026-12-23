@@ -5,6 +5,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const chessboardCells = chessboard.getElementsByTagName('td');
     const piecesKeeperCells = document.getElementById('pieces-keeper').getElementsByTagName('td');
     const submitButton = document.getElementById('submit');
+    const resetButton = document.getElementById('reset');
+    const winMessage = document.getElementById('win-message');
+    const failMessage = document.getElementById('fail-message');
 
     const allCells = new Array;
     Array.from(chessboardCells).forEach(cell => {allCells.push(cell);});
@@ -20,12 +23,19 @@ document.addEventListener("DOMContentLoaded", () => {
         piece.addEventListener("mousedown", mouseDown);
         
         function mouseDown(e){
-            piece.style.cursor = "grabbing";
             piece.style.zIndex = 11;
             piece.style.filter = "drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.3))";
+            piece.style.position = "absolute";
+            piece.style.height = "auto";
+            piece.style.width = "auto";
+
             // Guardar coordenadas al hacer clic
             startX = e.clientX;
             startY = e.clientY;
+
+            // Mover pieza al centro del puntero del ratón
+            piece.style.left = (startX - piece.offsetWidth / 2) + "px";
+            piece.style.top  = (startY - piece.offsetHeight / 2) + "px";
 
             document.addEventListener("mousemove", mouseMove);
             document.addEventListener("mouseup", mouseUp);
@@ -41,21 +51,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
             piece.style.left = (piece.offsetLeft - newX) + "px";
             piece.style.top  = (piece.offsetTop  - newY) + "px";
-
-            // // Interactuar con las celdas del tablero (for testing)
-            // Array.from(allCells).forEach(cell => {
-            //     if (areColliding(cell, piece)) {
-            //         cell.style.backgroundColor = "rgb(255, 255, 200)";
-            //     } else {
-            //         cell.style.removeProperty("background-color");
-            //     }
-            // });
         }
 
         function mouseUp(e){
             // Dejar de mover la carta al dejar de mantener pulsado el ratón
-            piece.style.removeProperty("cursor");
-            piece.style.removeProperty("filter");
             document.removeEventListener("mousemove", mouseMove);
             
             // Colocar carta en la celda
@@ -71,7 +70,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         piecePlaced = true;
                     }
                 }
-                // cell.style.removeProperty("background-color");  // (for testing)
             });
             if (!(piecePlaced)) {
                 piece.style.removeProperty("left");
@@ -79,6 +77,10 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             
             piece.style.removeProperty("z-index");
+            piece.style.removeProperty("filter");
+            piece.style.removeProperty("position");
+            piece.style.removeProperty("height");
+            piece.style.removeProperty("width");
         }
         
         function areColliding(el1, el2) {
@@ -203,10 +205,17 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        if (victory) {gameWon();}
+        if (victory) {gameWon();} else {gameFailed();}
     });
 
     function gameWon() {
+        winMessage.classList.add('active');
         document.querySelector('.container').classList.add('victory-background');
+    }
+
+    function gameFailed() {
+        failMessage.classList.remove('active');
+        failMessage.offsetHeight;  // trigger reflow to restart animation
+        failMessage.classList.add('active');
     }
 });

@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const puzzleDescriptionOriginal = document.getElementById('description');
     const puzzleGameOriginal = document.getElementById('game');
     const puzzleHintsOriginal = document.getElementById('hints');
+    const messagesOriginal = document.getElementById('messages');
     
     // Import html blueprint (puzzle.html)
     const puzzleContainer = document.getElementById('puzzle-container');
@@ -13,9 +14,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     const descriptionContainer = document.getElementById('description-container');
     const gameContainer = document.getElementById('game-container');
     const hintsContainer = document.getElementById('hints-container');
+    const messagesContainer = document.getElementById('messages-container');
     descriptionContainer.appendChild(puzzleDescriptionOriginal);
     gameContainer.appendChild(puzzleGameOriginal);
     hintsContainer.appendChild(puzzleHintsOriginal);
+    messagesContainer.appendChild(messagesOriginal);
 
 
 

@@ -55,7 +55,6 @@
 }
 
 td {
-    position: relative;
     height: 64px;
     width: 64px;
 }
@@ -63,13 +62,13 @@ td {
 
 
 .queen {
-    position: absolute;
     top: 0;
     height: 100%;
     width: 100%;
     align-content: end;
     text-align: center;
     filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.2));
+    cursor: pointer;
     z-index: 10;
 }
 
