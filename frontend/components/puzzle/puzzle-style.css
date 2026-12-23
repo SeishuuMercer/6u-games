@@ -10,7 +10,7 @@
     margin-top: 50px;
 }
 .puzzle-grid > div {
-    background-color: hsl(230, 100%, 90%);
+    /* background-color: hsl(230, 100%, 90%); */
     border: 2px solid black;
     width: 100%;
 }
@@ -30,7 +30,7 @@ div:has(#hide-description) {
     overflow-y: auto;
 }
 
-#description-container > * {
+#description > * {
     margin: 10px;
 }
 
@@ -50,5 +50,97 @@ div:has(#hide-description) {
 
 /* HINTS */
 #hints-container {
+    border: 0;
     border-radius: 0 1em 1em 0;
+}
+
+#hints {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 30px auto 60px;
+    grid-template-areas:
+        "hints-tabs    hints-tabs"
+        "hints-content hints-content"
+        "submit        clean";
+    height: 100%;
+}
+
+#hints-tabs {
+    display: grid;
+    grid-area: hints-tabs;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.hint-button {
+    background-color: #f0f0f0;
+    border: 2px solid #333;
+    border-radius: 0;
+    cursor: pointer;
+}
+.hint-button:not(:first-child) {
+    border-left: 0;
+}
+.hint-button:last-child {
+    border-top-right-radius: 1em;
+}
+.hint-button:hover {
+    background-color: #e8e8e8;
+}
+.hint-button.active {
+    border-bottom: 0;
+}
+
+#hints-content {
+    grid-area: hints-content;
+    border: 2px solid #333;
+    border-top: 0;
+}
+
+.hint-text {
+    display: none;
+    height: 100%;
+}
+.hint-text.active {
+    display: block;
+}
+.hint-text:nth-child(1),
+.hint-button:nth-child(1) {
+    background-color: hsl(60, 50%, 94%);
+}
+.hint-text:nth-child(2),
+.hint-button:nth-child(2) {
+    background-color: hsl(60, 75%, 87%);
+}
+.hint-text:nth-child(3),
+.hint-button:nth-child(3) {
+    background-color: hsl(108, 71%, 89%);
+}
+.hint-text:nth-child(4),
+.hint-button:nth-child(4) {
+    background-color: hsl(156, 71%, 89%);
+}
+
+.hint-text > * {
+    padding: 10px;
+}
+
+
+/* BUTTONS */
+#submit,
+#reset {
+    color: white;
+    border: 4px solid #333;
+    font-weight: 900;
+    font-size: 1em;
+}
+
+#submit {
+    background-color: hsl(24, 100%, 37%);
+    margin: 4px 2px 0 0;
+}
+
+#reset {
+    background-color: hsl(183, 100%, 28%);
+    margin: 4px 0 0 2px;
+    border-bottom-right-radius: 1em;
 }

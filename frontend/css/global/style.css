@@ -30,3 +30,8 @@ html {
   background-blend-mode: color-dodge;
   transition: background-color 0.5s ease-out;
 }
+
+.container button {
+  font-family: "RedHatDisplay", sans-serif;
+  letter-spacing: 0.2px;
+}

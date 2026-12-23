@@ -16,4 +16,34 @@ document.addEventListener('DOMContentLoaded', async () => {
     descriptionContainer.appendChild(puzzleDescriptionOriginal);
     gameContainer.appendChild(puzzleGameOriginal);
     hintsContainer.appendChild(puzzleHintsOriginal);
+
+
+
+    // Show/hide hints
+    const hintsTabs = document.getElementById('hints-tabs');
+    const hintsContent = document.getElementById('hints-content');
+    const tabsArray = Array.from(hintsTabs.children);
+    const hintsContentArray = Array.from(hintsContent.children);
+
+    tabsArray.forEach(hintTab => {
+        hintTab.addEventListener('click', () => {
+            const hintIndex = tabsArray.indexOf(hintTab);
+
+            tabsArray.forEach(tab => {  // activate or deactivate hints tabs
+                if (tabsArray.indexOf(tab) === hintIndex) {
+                    tab.classList.add("active");
+                } else {
+                    tab.classList.remove("active");
+                }
+            });
+
+            hintsContentArray.forEach(hintContent => {  // activate or deactivate hints content
+                if (hintsContentArray.indexOf(hintContent) === hintIndex) {
+                    hintContent.classList.add("active");
+                } else {
+                    hintContent.classList.remove("active");
+                }
+            });
+        });
+    });
 });
