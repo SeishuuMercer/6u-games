@@ -58,12 +58,25 @@
 }
 
 #nav-menu ul li a div {
-    padding: 25px;
+    padding: 25px 0;
 }
 
 #nav-menu a {
+    display: grid;
+    grid-template-columns: 25% auto;
+    align-items: center;
     color: black;
     text-decoration: none;
+}
+
+#nav-menu img {
+    width: 100%;
+    padding: 10px;
+}
+
+#nav-option-homepage {
+    grid-column: 1/ span 2;
+    text-align: center;
 }
 
 

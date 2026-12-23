@@ -1,11 +1,41 @@
 #game-categories {
-    background-color: #eee;
     width: 1000px;
     padding: 10px;
     margin: 10px auto;
 }
 
+#game-categories a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.games-category {
+    background-color: hsl(40, 100%, 100%);
+    margin: 20px 0;
+    padding: 30px;
+}
+
+.games-category h2 {
+    margin-bottom: 20px;
+}
+
+#games-layton {
+    background-color: hsl(30, 40%, 80%);
+}
+#games-layton h2 {
+    color: hsl(0 70% 40%);
+}
+
 .games-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.games-grid img {
+    width: 100%;
+}
+
+.games-grid h4 {
+    text-align: center;
 }
