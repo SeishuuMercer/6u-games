@@ -1,4 +1,4 @@
-#chess1-container {
+#chess-container {
     display: grid;
     grid-template-columns: 75% 25%;
     height: 100%;
@@ -57,8 +57,8 @@
 }
 
 td {
-    height: 64px;
-    width: 64px;
+    height: 57px;
+    width: 57px;
 }
 
 

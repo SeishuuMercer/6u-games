@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demasiadas reinas 4 — 6U-Games</title>
+
+    <link rel="shortcut icon" href="/frontend/assets/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/frontend/assets/fonts/RedHatFont/red-hat-font.css">
+    <link rel="stylesheet" href="/frontend/css/global/style.css">
+    <link rel="stylesheet" href="/frontend/css/chess1.css">
+</head>
+<body>
+    <!-- En los puzzles solo se necesita cambiar el contenido de este HTML:
+    · El título.
+    · El CSS del propio juego.
+    · La descripción (id="description").
+    · El propio juego (id="game").
+    · El archivo(s) JavaScript del juego.
+    El resto de elementos se crearán mediante el componente 'puzzle.html' -->
+    
+    <div class="container">
+        <nav id="navbar"></nav>
+        <main id="puzzle-container">
+    
+            <div id="description">
+                <h4>Demasiadas reinas 4</h4>
+                <p>En ajedrez, la reina puede moverse por el tablero en cualquier dirección y recorrer cualquier distancia.</p>
+                <p>Este es el puzle de reinas definitivo. Tienes que intentar colocar ocho reinas en un tablero de ajedrez de 8x8. Las reglas son las de siempre: ninguna reina puede interponerse en el camino de las demás.</p>
+                <p>Para que lo sepas, hay 92 soluciones posibles para este puzle.</p>
+            </div>
+    
+            <div id="game">
+                <div id="chess-container">
+                    <div id="chessboard-container">
+                        <table id="chessboard"><tbody>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody></table>
+                    </div>
+                    <div id="pieces-container">
+                        <table id="pieces-keeper">
+                            <tr>
+                                <td><div class="queen" id="queen1">
+                                    <img src="/frontend/assets/chess/queen.webp" alt="Reina">
+                                    <img class="wrong hidden" src="/frontend/assets/chess/queen-wrong.webp" alt="Reina">
+                                </div></td>
+                                <td><div class="queen" id="queen2">
+                                    <img src="/frontend/assets/chess/queen.webp" alt="Reina">
+                                    <img class="wrong hidden" src="/frontend/assets/chess/queen-wrong.webp" alt="Reina">
+                                </div></td>
+                            </tr>
+                            <tr>
+                                <td><div class="queen" id="queen3">
+                                    <img src="/frontend/assets/chess/queen.webp" alt="Reina">
+                                    <img class="wrong hidden" src="/frontend/assets/chess/queen-wrong.webp" alt="Reina">
+                                </div></td>
+                                <td><div class="queen" id="queen4">
+                                    <img src="/frontend/assets/chess/queen.webp" alt="Reina">
+                                    <img class="wrong hidden" src="/frontend/assets/chess/queen-wrong.webp" alt="Reina">
+                                </div></td>
+                            </tr>
+                            <tr>
+                                <td><div class="queen" id="queen5">
+                                    <img src="/frontend/assets/chess/queen.webp" alt="Reina">
+                                    <img class="wrong hidden" src="/frontend/assets/chess/queen-wrong.webp" alt="Reina">
+                                </div></td>
+                                <td><div class="queen" id="queen6">
+                                    <img src="/frontend/assets/chess/queen.webp" alt="Reina">
+                                    <img class="wrong hidden" src="/frontend/assets/chess/queen-wrong.webp" alt="Reina">
+                                </div></td>
+                            </tr>
+                            <tr>
+                                <td><div class="queen" id="queen7">
+                                    <img src="/frontend/assets/chess/queen.webp" alt="Reina">
+                                    <img class="wrong hidden" src="/frontend/assets/chess/queen-wrong.webp" alt="Reina">
+                                </div></td>
+                                <td><div class="queen" id="queen8">
+                                    <img src="/frontend/assets/chess/queen.webp" alt="Reina">
+                                    <img class="wrong hidden" src="/frontend/assets/chess/queen-wrong.webp" alt="Reina">
+                                </div></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="hints">
+                <div id="hints-tabs">
+                    <button class="hint-button active">-></button>
+                    <button class="hint-button">Pista 1</button>
+                    <button class="hint-button">Pista 2</button>
+                    <button class="hint-button">Pista 3</button>
+                </div>
+                <div id="hints-content">
+                    <div class="hint-text active">
+                        <p>Muévete por las pestañas para mostrar las pistas.</p>
+                    </div>
+                    <div class="hint-text">
+                        <p>Deja las cuatro esquinas vacías.</p>
+                        
+                    </div>
+                    <div class="hint-text">
+                        <p>Coloca una reina en la tercera casilla de la primera columna.</p>
+                        <p>Coloca otra reina en la última columna, en la tercera casilla empezando por abajo.</p>
+                    </div>
+                    <div class="hint-text">
+                        <p>Una reina va en la segunda casilla de la primera fila.</p>
+                        <p>Coloca otra reina en la última fila, en la cuarta casilla empezando por la derecha.</p>
+                    </div>
+                </div>
+                <button id="submit">LISTO</button>
+                <button id="reset">REINICIAR</button>
+            </div>
+
+            <div id="messages">
+                <p id="win-message">¡Correcto!</p>
+                <p id="fail-message">Inténtalo de nuevo...</p>
+                <div id="reset-warning">
+                    <p>¿Seguro que quieres reiniciar?</p>
+                    <button id="reset-confirm">SÍ</button>
+                    <button id="reset-cancel">CANCELAR</button>
+                </div>
+            </div>
+    
+        </main>
+    </div>
+    
+    <script src="/frontend/js/global/script.js"></script>
+    <script src="/frontend/js/global/puzzle-layout.js"></script>
+    <script src="/frontend/js/chess1.js"></script>
+</body>
+</html>
