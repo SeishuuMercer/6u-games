@@ -7,13 +7,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     
     // Import html blueprint (puzzle.html)
     const puzzleContainer = document.getElementById('puzzle-container');
-    const hmtlResponse = await fetch("frontend/components/puzzle/puzzle.html");
-    if (hmtlResponse.ok) {  // for index.html
-        puzzleContainer.innerHTML = await hmtlResponse.text();
-    } else {  // for games/?.html
-        const hmtlGamesResponse = await fetch("../frontend/components/puzzle/puzzle.html");
-        puzzleContainer.innerHTML = await hmtlGamesResponse.text();
-    }
+    const hmtlResponse = await fetch("../frontend/components/puzzle/puzzle.html");
+    puzzleContainer.innerHTML = await hmtlResponse.text();
 
     // Import original content in the blueprint
     const descriptionContainer = document.getElementById('description-container');
