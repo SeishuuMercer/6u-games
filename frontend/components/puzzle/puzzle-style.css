@@ -35,6 +35,10 @@
     margin: 10px;
 }
 
+#description span {
+    font-weight: bold;
+}
+
 
 
 /* GAME */

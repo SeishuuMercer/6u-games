@@ -30,6 +30,9 @@
     background-blend-mode: screen;
     background-size: 100%;
 }
+#chessboard td.wrong {
+    background-color: hsl(0, 60%, 50%) !important;
+}
 #chessboard tr:nth-child(2n-1) td:nth-child(2n-1),
 #chessboard tr:nth-child(2n) td:nth-child(2n) {
     background-color: hsl(35 60% 50%);
@@ -76,8 +79,8 @@ td {
 }
 
 .queen img {
-    height: 50px;
-    width: 50px;
+    height: 47px;
+    width: 47px;
 }
 
 .hidden {
